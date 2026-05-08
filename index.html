@@ -1,0 +1,471 @@
+export default function BengkelLasLandingPage() {
+  const services = [
+    {
+      icon: 'PB',
+      title: 'Pagar Besi'
+    },
+    {
+      icon: 'KN',
+      title: 'Kanopi'
+    },
+    {
+      icon: 'TR',
+      title: 'Tralis'
+    },
+    {
+      icon: 'RL',
+      title: 'Railing Tangga'
+    },
+    {
+      icon: 'PT',
+      title: 'Pintu Besi'
+    },
+    {
+      icon: 'CL',
+      title: 'Custom Las'
+    }
+  ]
+
+  const galleryImages = [
+    'https://images.weserv.nl/?url=i.imghippo.com/files/XoDz1840RSI.png',
+    'https://images.weserv.nl/?url=i.imghippo.com/files/mz4056ncE.png',
+    'https://images.weserv.nl/?url=i.imghippo.com/files/fHlV2291OXA.png',
+    'https://images.weserv.nl/?url=i.imghippo.com/files/gw8939Klc.png',
+    'https://images.weserv.nl/?url=i.imghippo.com/files/rFid7597wY.png',
+    'https://images.weserv.nl/?url=i.imghippo.com/files/Cdvx8510CE.png',
+    'https://images.weserv.nl/?url=i.imghippo.com/files/JHk6715bk.png',
+    'https://images.weserv.nl/?url=i.imghippo.com/files/Oikp8483lMk.png',
+    'https://images.weserv.nl/?url=i.imghippo.com/files/dQ7720N.png',
+    'https://images.weserv.nl/?url=i.imghippo.com/files/LQv4356jQ.png'
+  ]
+
+  const testimonials = [
+    {
+      name: 'Bapak Andi',
+      review: 'Hasil pagar sangat rapi dan kokoh. Pelayanan cepat dan profesional.'
+    },
+    {
+      name: 'Ibu Sinta',
+      review: 'Kanopi rumah jadi terlihat mewah. Recommended untuk wilayah Serang dan luar daerah.'
+    },
+    {
+      name: 'Pak Rahmat',
+      review: 'Pengerjaan tepat waktu dan material berkualitas. Sangat puas.'
+    }
+  ]
+
+  return (
+    <div className="bg-[#050816] text-white overflow-x-hidden">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+          font-family: 'Inter', sans-serif;
+        }
+
+        html {
+          scroll-behavior: smooth;
+        }
+
+        body {
+          background: #050816;
+        }
+
+        .glass {
+          background: rgba(255,255,255,0.06);
+          backdrop-filter: blur(12px);
+          border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .hero-overlay {
+          background: linear-gradient(to right, rgba(5,8,22,0.95), rgba(5,8,22,0.65));
+        }
+
+        .glow {
+          box-shadow: 0 0 40px rgba(37,99,235,0.35);
+        }
+
+        .service-card {
+          transition: all 0.4s ease;
+        }
+
+        .service-card:hover {
+          transform: translateY(-8px);
+          box-shadow: 0 0 40px rgba(37,99,235,0.25);
+        }
+
+        .gallery-item img {
+          transition: transform 0.6s ease;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .masonry {
+          column-count: 1;
+          column-gap: 20px;
+        }
+
+        @media (min-width: 640px) {
+          .masonry {
+            column-count: 2;
+          }
+        }
+
+        @media (min-width: 1024px) {
+          .masonry {
+            column-count: 3;
+          }
+        }
+
+        .masonry-item {
+          break-inside: avoid;
+          margin-bottom: 20px;
+        }
+
+        .gallery-item:hover img {
+          transform: scale(1.08);
+        }
+
+        .fade-up {
+          animation: fadeUp 1s ease forwards;
+        }
+
+        @keyframes fadeUp {
+          from {
+            opacity: 0;
+            transform: translateY(40px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      `}</style>
+
+      <header className="fixed top-0 left-0 w-full z-50 backdrop-blur-lg bg-black/20 border-b border-white/10">
+        <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+          <div className="flex items-center gap-4">
+            <img
+              src="https://images.weserv.nl/?url=i.imghippo.com/files/HocI2500eY.jpg"
+              alt="Logo Barokah Karya Steel"
+              className="w-14 h-14 rounded-full object-cover border-2 border-blue-500 shadow-lg shadow-blue-500/30"
+            />
+
+            <h1 className="text-2xl font-extrabold tracking-wide text-white leading-tight">
+              Barokah Karya <span className="text-blue-500">Steel</span>
+            </h1>
+          </div>
+
+          <nav className="hidden md:flex gap-8 text-sm font-medium text-gray-300">
+            <a href="#tentang" className="hover:text-blue-400 transition">Tentang</a>
+            <a href="#layanan" className="hover:text-blue-400 transition">Layanan</a>
+            <a href="#galeri" className="hover:text-blue-400 transition">Galeri</a>
+            <a href="#testimoni" className="hover:text-blue-400 transition">Testimoni</a>
+          </nav>
+
+          <a
+            href="https://wa.me/6281389961023"
+            target="_blank"
+            rel="noreferrer"
+            className="bg-blue-600 hover:bg-blue-500 transition px-5 py-2 rounded-full font-semibold shadow-lg shadow-blue-500/30"
+          >
+            Hubungi Kami
+          </a>
+        </div>
+      </header>
+
+      <section
+        className="relative min-h-screen flex items-center justify-center px-6"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1974&auto=format&fit=crop')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center'
+        }}
+      >
+        <div className="absolute inset-0 hero-overlay"></div>
+
+        <div className="relative z-10 max-w-4xl text-center fade-up">
+          <div className="inline-flex items-center gap-2 glass px-5 py-2 rounded-full mb-6">
+            <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></div>
+            <span className="text-sm text-gray-200">
+              Jasa Las Profesional Seluruh Indonesia
+            </span>
+          </div>
+
+          <h2 className="text-5xl md:text-7xl font-black leading-tight mb-6">
+            Jasa Bengkel Las <span className="text-blue-500">Serang Banten</span>
+          </h2>
+
+          <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed mb-10">
+            Melayani pembuatan pagar, kanopi, tralis, railing, dan berbagai kebutuhan las lainnya dengan hasil premium, rapi, kuat, dan bergaransi.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href="https://wa.me/6281389961023"
+              target="_blank"
+              rel="noreferrer"
+              className="bg-blue-600 hover:bg-blue-500 transition-all duration-300 px-8 py-4 rounded-full text-lg font-bold glow"
+            >
+              Chat WhatsApp
+            </a>
+
+            <a
+              href="#layanan"
+              className="glass hover:bg-white/10 transition px-8 py-4 rounded-full text-lg font-semibold"
+            >
+              Lihat Layanan
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="tentang" className="py-24 px-6 bg-[#081124]">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+          <div className="relative">
+            <img
+              src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1974&auto=format&fit=crop"
+              alt="Tentang Barokah Karya Steel"
+              className="rounded-3xl shadow-2xl border border-white/10"
+            />
+          </div>
+
+          <div>
+            <p className="text-blue-400 uppercase tracking-[4px] font-semibold mb-4">
+              Tentang Kami
+            </p>
+
+            <h3 className="text-4xl font-extrabold mb-6 leading-tight">
+              Bengkel Las Profesional Dengan Hasil Berkualitas Premium
+            </h3>
+
+            <p className="text-gray-300 leading-relaxed mb-6 text-lg">
+              Bengkel Las Barokah Karya Steel hadir untuk memberikan solusi pengerjaan las terbaik di wilayah Serang, Banten, hingga luar daerah.
+            </p>
+
+            <div className="space-y-4">
+              {[
+                'Pengerjaan rapi dan presisi',
+                'Material kuat dan tahan lama',
+                'Bergaransi dan terpercaya',
+                'Melayani area Banten hingga luar daerah'
+              ].map((item, index) => (
+                <div key={index} className="flex items-center gap-4 glass p-4 rounded-2xl">
+                  <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold">
+                    OK
+                  </div>
+                  <span className="text-gray-200">{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="layanan" className="py-24 px-6 bg-black">
+        <div className="max-w-7xl mx-auto text-center">
+          <p className="text-blue-400 uppercase tracking-[4px] font-semibold mb-4">
+            Layanan Kami
+          </p>
+
+          <h3 className="text-4xl md:text-5xl font-black mb-14">
+            Solusi Lengkap Kebutuhan Las Anda
+          </h3>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {services.map((service, index) => (
+              <div
+                key={index}
+                className="service-card glass rounded-3xl p-10 text-left"
+              >
+                <div className="w-16 h-16 rounded-2xl bg-blue-600 flex items-center justify-center text-xl font-bold mb-6 glow">
+                  {service.icon}
+                </div>
+
+                <h4 className="text-2xl font-bold mb-4">{service.title}</h4>
+
+                <p className="text-gray-400 leading-relaxed">
+                  Pengerjaan profesional dengan hasil rapi, kuat, dan desain modern sesuai kebutuhan Anda.
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="galeri" className="py-24 px-6 bg-[#081124]">
+        <div className="max-w-7xl mx-auto text-center">
+          <p className="text-blue-400 uppercase tracking-[4px] font-semibold mb-4">
+            Galeri
+          </p>
+
+          <h3 className="text-4xl md:text-5xl font-black mb-14">
+            Hasil Pekerjaan Kami
+          </h3>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-10 items-start">
+            {galleryImages.map((image, index) => (
+              <div
+                key={index}
+                className="w-full"
+              >
+                <div className="gallery-item overflow-hidden rounded-3xl border border-white/10 relative group glass cursor-pointer p-2">
+                  <img
+                    src={image}
+                    alt={`Gallery ${index + 1}`}
+                    loading="lazy"
+                    
+                    onError={(e) => {
+                      console.log('Image failed:', image)
+                    }}
+                    className="w-full h-auto rounded-3xl object-contain bg-black/20" style={{ imageRendering: 'crisp-edges' }}
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex items-end p-6">
+                    <div>
+                      <h4 className="text-2xl font-bold text-white">
+                        Barokah Karya Steel
+                      </h4>
+
+                      <p className="text-gray-300 text-sm mt-2">
+                        Hasil pengerjaan premium dan profesional.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 px-6 bg-black">
+        <div className="max-w-6xl mx-auto text-center">
+          <p className="text-blue-400 uppercase tracking-[4px] font-semibold mb-4">
+            Keunggulan
+          </p>
+
+          <h3 className="text-4xl md:text-5xl font-black mb-16">
+            Kenapa Memilih Kami?
+          </h3>
+
+          <div className="grid md:grid-cols-5 gap-6">
+            {[
+              'Harga Terjangkau',
+              'Bisa Custom Desain',
+              'Survey Lokasi',
+              'Pengerjaan Cepat',
+              'Material Berkualitas'
+            ].map((item, index) => (
+              <div
+                key={index}
+                className="glass rounded-3xl p-8 hover:scale-105 transition duration-300"
+              >
+                <div className="text-4xl mb-4">+</div>
+                <h4 className="font-bold text-lg leading-relaxed">{item}</h4>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="testimoni" className="py-24 px-6 bg-[#081124]">
+        <div className="max-w-7xl mx-auto text-center">
+          <p className="text-blue-400 uppercase tracking-[4px] font-semibold mb-4">
+            Testimoni
+          </p>
+
+          <h3 className="text-4xl md:text-5xl font-black mb-14">
+            Apa Kata Customer Kami?
+          </h3>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {testimonials.map((item, index) => (
+              <div
+                key={index}
+                className="glass rounded-3xl p-8 text-left border border-white/10"
+              >
+                <div className="text-blue-400 text-5xl mb-4">\"</div>
+                <p className="text-gray-300 leading-relaxed mb-8">
+                  {item.review}
+                </p>
+
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-full bg-blue-600 flex items-center justify-center font-bold text-xl">
+                    {item.name.charAt(0)}
+                  </div>
+
+                  <div>
+                    <h4 className="font-bold text-lg">{item.name}</h4>
+                    <p className="text-gray-400 text-sm">Customer</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 px-6 relative overflow-hidden bg-black">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-blue-600/20 blur-3xl rounded-full"></div>
+
+        <div className="relative z-10 max-w-4xl mx-auto text-center glass rounded-[40px] p-14 border border-white/10">
+          <h3 className="text-4xl md:text-6xl font-black leading-tight mb-8">
+            Siap Pasang Pagar dan Kanopi Impian Anda?
+          </h3>
+
+          <p className="text-gray-300 text-lg mb-10">
+            Konsultasikan kebutuhan las Anda sekarang juga dan dapatkan layanan profesional dengan hasil premium.
+          </p>
+
+          <a
+            href="https://wa.me/6281389961023"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-block bg-blue-600 hover:bg-blue-500 transition-all duration-300 px-10 py-5 rounded-full text-xl font-bold glow"
+          >
+            Hubungi via WhatsApp
+          </a>
+        </div>
+      </section>
+
+      <footer className="py-10 px-6 border-t border-white/10 bg-[#050816]">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <div className="flex items-center gap-4 mb-4">
+              <img
+                src="https://images.weserv.nl/?url=i.imghippo.com/files/HocI2500eY.jpg"
+                alt="Logo Barokah Karya Steel"
+                className="w-16 h-16 rounded-full object-cover border-2 border-blue-500 shadow-lg shadow-blue-500/30"
+              />
+
+              <h4 className="text-3xl font-black">
+                Bengkel Las <span className="text-blue-500">Barokah Karya Steel</span>
+              </h4>
+            </div>
+            <p className="text-gray-400 leading-relaxed">
+              Jasa bengkel las profesional untuk kebutuhan pagar, kanopi, tralis, railing, dan custom las melayani wilayah Serang, Banten, hingga luar daerah.
+            </p>
+          </div>
+
+          <div className="md:text-right space-y-2 text-gray-300">
+            <p>Serang, Banten</p>
+            <p>WhatsApp: 081389961023</p>
+            <p>Instagram: @bengkellasserangbks</p>
+          </div>
+        </div>
+      </footer>
+
+      <a
+        href="https://wa.me/6281389961023"
+        target="_blank"
+        rel="noreferrer"
+        className="fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full bg-green-500 flex items-center justify-center text-lg font-bold shadow-2xl hover:scale-110 transition duration-300"
+      >
+        WA
+      </a>
+    </div>
+  )
+}
